@@ -1,0 +1,357 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TradeAcademy – Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #F0CC7A;
+      --dark: #0A0B0D;
+      --dark2: #111318;
+      --dark3: #1A1D24;
+      --text: #E8E9EC;
+      --muted: #6B7280;
+      --border: rgba(201,168,76,0.2);
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      overflow: hidden;
+    }
+
+    /* Left Panel */
+    .left-panel {
+      width: 55%;
+      position: relative;
+      background: var(--dark2);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 60px;
+      overflow: hidden;
+    }
+
+    .left-panel::before {
+      content: '';
+      position: absolute;
+      top: -200px; left: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .left-panel::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; right: -100px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .chart-decoration {
+      position: absolute;
+      bottom: 80px; right: 40px;
+      display: flex; align-items: flex-end; gap: 6px;
+      opacity: 0.15;
+    }
+    .chart-decoration span {
+      display: block;
+      width: 18px;
+      background: var(--gold);
+      border-radius: 3px 3px 0 0;
+      animation: barGrow 2s ease-out forwards;
+    }
+    @keyframes barGrow { from { transform: scaleY(0); transform-origin: bottom; } to { transform: scaleY(1); } }
+
+    .brand {
+      position: relative;
+      z-index: 2;
+      margin-bottom: 60px;
+      animation: fadeUp 0.8s ease forwards;
+    }
+    .brand-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 48px;
+      letter-spacing: 4px;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .brand-sub {
+      font-size: 11px;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 2;
+      animation: fadeUp 0.8s 0.15s ease both;
+    }
+    .hero-text h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 72px;
+      line-height: 0.95;
+      letter-spacing: 2px;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .hero-text h1 em {
+      font-style: normal;
+      color: var(--gold);
+      display: block;
+    }
+    .hero-text p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 380px;
+    }
+
+    .stats-row {
+      position: relative;
+      z-index: 2;
+      display: flex; gap: 40px;
+      margin-top: 50px;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+    .stat { border-left: 2px solid var(--gold); padding-left: 16px; }
+    .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 32px; color: var(--gold-light); }
+    .stat-label { font-size: 11px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+
+    /* Right Panel */
+    .right-panel {
+      width: 45%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 50px;
+      background: var(--dark);
+    }
+
+    .form-card {
+      width: 100%;
+      max-width: 380px;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .form-header {
+      margin-bottom: 40px;
+    }
+    .form-header h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      letter-spacing: 2px;
+      color: var(--text);
+    }
+    .form-header p { font-size: 14px; color: var(--muted); margin-top: 6px; }
+    .form-header p a { color: var(--gold); text-decoration: none; }
+
+    .ticker-bar {
+      display: flex; gap: 16px; overflow: hidden;
+      margin-bottom: 32px;
+      mask-image: linear-gradient(90deg, transparent, black 20%, black 80%, transparent);
+    }
+    .ticker-item {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 11px; letter-spacing: 1px;
+      white-space: nowrap; color: var(--muted);
+    }
+    .ticker-item.up { color: #4ADE80; }
+    .ticker-item.down { color: #F87171; }
+    .ticker-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+
+    .field { margin-bottom: 20px; }
+    .field label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .field input {
+      width: 100%;
+      background: var(--dark3);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px 16px;
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .field input:focus { border-color: var(--gold); }
+    .field input::placeholder { color: var(--muted); }
+
+    .field-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .remember { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); cursor: pointer; }
+    .remember input { width: auto; }
+    .forgot { font-size: 13px; color: var(--gold); text-decoration: none; }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, var(--gold), #A07830);
+      border: none;
+      border-radius: 6px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 3px;
+      color: var(--dark);
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(0); }
+
+    .divider {
+      display: flex; align-items: center; gap: 12px;
+      margin: 24px 0;
+      font-size: 12px; color: var(--muted);
+    }
+    .divider::before, .divider::after {
+      content: ''; flex: 1;
+      height: 1px; background: var(--border);
+    }
+
+    .messages {
+      margin-bottom: 16px;
+    }
+    .msg { padding: 10px 14px; border-radius: 6px; font-size: 13px; margin-bottom: 8px; }
+    .msg.error { background: rgba(248,113,113,0.1); border: 1px solid rgba(248,113,113,0.3); color: #F87171; }
+    .msg.success { background: rgba(74,222,128,0.1); border: 1px solid rgba(74,222,128,0.3); color: #4ADE80; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      .left-panel { display: none; }
+      .right-panel { width: 100%; padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Left Panel -->
+  <div class="left-panel">
+    <div class="grid-lines"></div>
+
+    <div class="brand">
+      <div class="brand-logo">TradeAcademy</div>
+      <div class="brand-sub">Professional Trading Education</div>
+    </div>
+
+    <div class="hero-text">
+      <h1>Master The <em>Markets</em></h1>
+      <p>Join thousands of traders who have transformed their understanding of financial markets through our structured curriculum.</p>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-num">12K+</div>
+        <div class="stat-label">Students</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">85+</div>
+        <div class="stat-label">Courses</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">96%</div>
+        <div class="stat-label">Satisfaction</div>
+      </div>
+    </div>
+
+    <div class="chart-decoration">
+      <span style="height:30px;animation-delay:0s"></span>
+      <span style="height:55px;animation-delay:0.1s"></span>
+      <span style="height:40px;animation-delay:0.2s"></span>
+      <span style="height:70px;animation-delay:0.3s"></span>
+      <span style="height:45px;animation-delay:0.4s"></span>
+      <span style="height:90px;animation-delay:0.5s"></span>
+      <span style="height:65px;animation-delay:0.6s"></span>
+      <span style="height:110px;animation-delay:0.7s"></span>
+      <span style="height:80px;animation-delay:0.8s"></span>
+    </div>
+  </div>
+
+  <!-- Right Panel -->
+  <div class="right-panel">
+    <div class="form-card">
+      <div class="ticker-bar">
+        <div class="ticker-item up"><span class="ticker-dot"></span>BTC +2.4%</div>
+        <div class="ticker-item down"><span class="ticker-dot"></span>ETH -0.8%</div>
+        <div class="ticker-item up"><span class="ticker-dot"></span>SPY +0.3%</div>
+        <div class="ticker-item up"><span class="ticker-dot"></span>AAPL +1.1%</div>
+        <div class="ticker-item down"><span class="ticker-dot"></span>TSLA -1.5%</div>
+      </div>
+
+      <div class="form-header">
+        <h2>Welcome Back</h2>
+        <p>Don't have an account? <a href="{% url 'register' %}">Register free</a></p>
+      </div>
+
+      <!-- Django messages block -->
+      <div class="messages">
+        {% for message in messages %}
+          <div class="msg {% if message.tags %}{{ message.tags }}{% endif %}">{{ message }}</div>
+        {% endfor %}
+      </div>
+
+      <form method="POST" action="{% url 'login' %}">
+        {% csrf_token %}
+        <div class="field">
+          <label>Username</label>
+          <input type="text" name="username" placeholder="Enter your username" required />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" name="password" placeholder="••••••••" required />
+        </div>
+        <div class="field-row">
+          <label class="remember">
+            <input type="checkbox" name="remember" /> Remember me
+          </label>
+          <a href="#" class="forgot">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn-primary">Sign In</button>
+      </form>
+
+      <div class="divider">or</div>
+      <p style="text-align:center; font-size:13px; color: var(--muted);">
+        New to markets? <a href="register.html" style="color: var(--gold); text-decoration:none;">Start learning today →</a>
+      </p>
+    </div>
+  </div>
+
+</body>
+</html>
