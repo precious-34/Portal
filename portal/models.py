@@ -1,7 +1,10 @@
+#from .models import Profile
 from django.db import models
 from django.contrib.auth.models import User
 from django.db.models.signals import post_save
 from django.dispatch import receiver
+
+
 
 
 class UserProfile(models.Model):
@@ -11,7 +14,6 @@ class UserProfile(models.Model):
         ('advanced', 'Advanced'),
         ('professional', 'Professional'),
     ]
-
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='profile')
     experience = models.CharField(max_length=20, choices=EXPERIENCE_CHOICES, default='beginner')
     bio = models.TextField(blank=True)
@@ -29,7 +31,7 @@ class UserProfile(models.Model):
         ln = self.user.last_name[:1].upper()
         return fn + ln if fn or ln else self.user.username[:2].upper()
 
-
+#from .models import UserProfile
 @receiver(post_save, sender=User)
 def create_user_profile(sender, instance, created, **kwargs):
     if created:
@@ -37,8 +39,9 @@ def create_user_profile(sender, instance, created, **kwargs):
 
 
 @receiver(post_save, sender=User)
-def save_user_profile(sender, instance, **kwargs):
-    instance.profile.save()
+def create_or_save_user_profile(sender, instance, **kwargs):
+    profile, created_profile = UserProfile.objects.get_or_create(user = instance)
+    profile.save()
 
 
 # ─── Courses ────────────────────────────────────────────────────────────────
@@ -66,6 +69,7 @@ class Course(models.Model):
     is_published = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+    youtube_url = models.URLField()
 
     def __str__(self):
         return self.title

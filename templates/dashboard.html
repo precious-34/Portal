@@ -476,8 +476,14 @@
           </div>
 
           {% for course in enrolled_courses %}
-          <div class="course-card" style="animation-delay: {{ forloop.counter0 }}00ms">
-            <div class="course-thumb" style="background: {{ course.thumb_color }}">{{ course.emoji }}</div>
+              {% if course.id %}
+            <a href="{% url 'course_detail' course.id %}"></a>
+              {% endif %}
+              {% empty %}
+          {% endfor %}    
+              
+            
+          
             <div class="course-info">
               <div class="course-tags">
                 <span class="tag {{ course.badge_style }}">{{ course.badge }}</span>
@@ -491,7 +497,7 @@
               </div>
               <div class="progress-bar-wrap">
                 <div class="progress-bar-bg">
-                    <div class="progress-bar-fill" style="width: {{ course.progress }}%"></div>
+                  <div class="progress-bar-fill" style="width: {{ course.progress }}%"></div>
                 </div>
                 <div class="progress-label">{{ course.progress }}% complete</div>
               </div>
@@ -500,7 +506,7 @@
               <button class="btn-sm">Continue</button>
             </div>
           </div>
-          {% empty %}
+          
           <div class="course-card">
             <div class="course-thumb" style="background: rgba(201,168,76,0.1);">📚</div>
             <div class="course-info">
@@ -511,7 +517,6 @@
               <button class="btn-sm">Explore</button>
             </div>
           </div>
-          {% endfor %}
         </div>
 
         <!-- Right Sidebar -->
